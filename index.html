@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webcam Control</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Webcam Control</h1>
+  <p class="sub">Set the camera, the resolution and all settings that your browser reports.</p>
+</header>
+
+<main class="layout">
+  <section class="preview-col">
+    <div class="preview">
+      <video id="video" autoplay playsinline muted></video>
+      <div class="badge" id="liveBadge" hidden>LIVE</div>
+    </div>
+
+    <p id="placeholder" class="status">Camera is off. Press “Start camera”.</p>
+
+    <div class="row buttons">
+      <button id="startBtn" class="primary">Start camera</button>
+      <button id="stopBtn" disabled>Stop</button>
+      <button id="snapBtn" disabled>Save photo</button>
+    </div>
+
+    <div class="row options">
+      <label class="check"><input type="checkbox" id="mirror" checked> Mirror preview</label>
+      <label class="check"><input type="checkbox" id="useAudio"> Capture microphone</label>
+    </div>
+
+    <p id="error" class="error" hidden></p>
+
+    <div class="panel">
+      <h2>Applied settings</h2>
+      <dl id="settingsList" class="kv"></dl>
+    </div>
+  </section>
+
+  <section class="controls-col">
+    <div class="panel">
+      <h2>Camera</h2>
+      <label class="field">
+        <span>Device</span>
+        <select id="cameraSelect"><option value="">Default camera</option></select>
+      </label>
+      <p class="hint" id="deviceHint">Start the camera to load the list of devices.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Resolution and frame rate</h2>
+      <label class="field">
+        <span>Preset</span>
+        <select id="resolutionPreset">
+          <option value="">Custom</option>
+          <option value="640x480">640 × 480 (VGA)</option>
+          <option value="1280x720">1280 × 720 (HD)</option>
+          <option value="1920x1080">1920 × 1080 (Full HD)</option>
+          <option value="2560x1440">2560 × 1440 (QHD)</option>
+          <option value="3840x2160">3840 × 2160 (4K)</option>
+        </select>
+      </label>
+      <div class="two">
+        <label class="field"><span>Width (px)</span><input id="width" type="number" min="1" step="1" value="1280"></label>
+        <label class="field"><span>Height (px)</span><input id="height" type="number" min="1" step="1" value="720"></label>
+      </div>
+      <label class="field">
+        <span>Frame rate (fps)</span>
+        <input id="fps" type="number" min="1" max="240" step="1" value="30">
+      </label>
+      <div class="row buttons">
+        <button id="applyResBtn" disabled>Apply resolution</button>
+        <button id="bestBtn" disabled>Request best quality</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Advanced settings</h2>
+      <p class="hint" id="advHint">Start the camera to read its capabilities.</p>
+      <div id="advanced" class="advanced"></div>
+    </div>
+
+    <div class="panel">
+      <h2>All reported capabilities</h2>
+      <p class="hint">Raw list from the browser for this camera.</p>
+      <pre id="caps" class="caps">—</pre>
+    </div>
+  </section>
+</main>
+
+<canvas id="canvas" hidden></canvas>
+<script src="app.js"></script>
+</body>
+</html>
